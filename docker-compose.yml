@@ -1,0 +1,32 @@
+# AIID Expert Match в Docker: API (FastAPI + движок поиска) и веб-приложение (Next.js).
+#   docker compose up --build        → http://localhost:3000 (API — http://localhost:8000/docs)
+# Первая сборка скачивает Python- и npm-пакеты, шрифты и модель эмбеддингов (~530 МБ, если её нет в models/).
+# Ключ Claude для AI-ассистента необязателен: впишите ANTHROPIC_API_KEY в .env — он попадёт только в контейнер API.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      # браузер открывает веб-приложение на :3000 и ходит в API напрямую — этот адрес должен быть разрешён CORS
+      AIID_CORS_ORIGINS: "http://localhost:3000"
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        # адрес API, каким его видит браузер пользователя (не имя сервиса внутри сети Docker)
+        NEXT_PUBLIC_API_URL: "http://localhost:8000"
+        NEXT_PUBLIC_SITE_URL: "http://localhost:3000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

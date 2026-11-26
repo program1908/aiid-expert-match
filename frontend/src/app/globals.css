@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+/* Режим выдачи: на главной появились результаты (?q=…) — hero сжимается, блок «Что умеет поиск» прячется.
+   Работает на :has(), без JS: results:hidden, sm:results:pt-8 и т. п. */
+@custom-variant results (&:where([data-home]:has([data-results]) *));
+
+/*
+ * Дизайн-система AIID Expert Match.
+ * Основной цвет — индиго #4F46E5 (белый текст на нём 6.3:1 — AA и в светлой, и в тёмной теме).
+ * Скругления: 16px — карточки и панели (rounded-lg), 12px — кнопки и поля (rounded-md).
+ * Шрифты: Manrope — заголовки (font-heading), Inter — текст (font-sans); подключаются через next/font.
+ */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* акцентный цвет для текста и мягкие подложки */
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  /* статусы занятости (пригодятся в карточках): текст и подложка */
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  /* графики: занятость (метки на графике, не текст), «до → после», дорожка шкалы */
+  --color-viz-free: var(--viz-free);
+  --color-viz-partial: var(--viz-partial);
+  --color-viz-busy: var(--viz-busy);
+  --color-viz-before: var(--viz-before);
+  --color-viz-after: var(--viz-after);
+  --color-viz-track: var(--viz-track);
+  --color-viz-sig-1: var(--viz-sig-1);
+  --color-viz-sig-2: var(--viz-sig-2);
+  --color-viz-sig-3: var(--viz-sig-3);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --shadow-soft: var(--app-shadow-soft);
+  --shadow-lift: var(--app-shadow-lift);
+}
+
+:root {
+  --radius: 1rem;
+
+  --background: #f7f8fc;
+  --foreground: #0f1222;
+  --card: #ffffff;
+  --card-foreground: #0f1222;
+  --popover: #ffffff;
+  --popover-foreground: #0f1222;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #eef0ff;
+  --secondary-foreground: #3730a3;
+  --muted: #f1f3f9;
+  --muted-foreground: #5a6275;
+  --accent: #eef0ff;
+  --accent-foreground: #312e81;
+  --destructive: #dc2626;
+  --border: #e3e6ef;
+  --input: #d6dae6;
+  --ring: #6366f1;
+
+  --brand: #4f46e5;
+  --brand-soft: #eef0ff;
+  --brand-from: #4f46e5;
+  --brand-to: #7c3aed;
+
+  --success: #047857;
+  --success-soft: #e7f6ef;
+  --warning: #b45309;
+  --warning-soft: #fdf3e3;
+  --danger: #be123c;
+  --danger-soft: #fdecef;
+
+  --chart-1: #4f46e5;
+  --chart-2: #0e7490;
+  --chart-3: #047857;
+  --chart-4: #b45309;
+  --chart-5: #be185d;
+
+  /*
+   * Занятость на графиках — те же семейства, что статусы (emerald / amber / rose), но шаги подобраны под заливку:
+   * проверено валидатором dataviz (соседние пары, протан/дейтан ΔE ≥ 8, обычное зрение ≥ 15, контраст ≥ 3:1 к карточке).
+   * Свет: ΔE CVD 11.0, обычное 20.0. Тёмная: ΔE CVD 9.4, обычное 16.6. Текст внутри заливок — по WCAG AA (4,5:1 для 12 px, axe): белый на зелёном/розовом/индиго, тёмный #0f1222
+   * на янтарном (белый 3,2:1) и бирюзовом --viz-sig-2 (белый 3,7:1).
+   */
+  --viz-free: #047857;
+  --viz-partial: #d97706;
+  --viz-busy: #be123c;
+  /* «до → после»: один тон индиго, два шага (ordinal-проверка пройдена в обеих темах); «до» — кольцо, «после» — заливка */
+  --viz-before: #818cf8;
+  --viz-after: #4f46e5;
+  --viz-track: #e3e6ef;
+  /* три сигнала поиска (BM25 / n-граммы / эмбеддинги) — категориальные, проверены валидатором: ΔE CVD 13.0 / обычное 21.4 */
+  --viz-sig-1: #4f46e5;
+  --viz-sig-2: #0891b2;
+  --viz-sig-3: #be185d;
+
+  --grid-line: rgb(79 70 229 / 0.07);
+  --glow-1: rgb(99 102 241 / 0.22);
+  --glow-2: rgb(168 85 247 / 0.14);
+
+  --app-shadow-soft: 0 1px 2px rgb(16 20 40 / 0.04), 0 6px 24px -8px rgb(16 20 40 / 0.1);
+  --app-shadow-lift: 0 2px 6px rgb(16 20 40 / 0.05), 0 20px 48px -16px rgb(79 70 229 / 0.28);
+}
+
+.dark {
+  --background: #0a0c14;
+  --foreground: #e8eaf2;
+  --card: #11141f;
+  --card-foreground: #e8eaf2;
+  --popover: #151927;
+  --popover-foreground: #e8eaf2;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #1c2033;
+  --secondary-foreground: #c7cbff;
+  --muted: #171b28;
+  --muted-foreground: #9ba3b8;
+  --accent: #1e2340;
+  --accent-foreground: #e0e3ff;
+  --destructive: #f87171;
+  --border: #232838;
+  --input: #2d3347;
+  --ring: #818cf8;
+
+  --brand: #a5b4fc;
+  --brand-soft: #1e2142;
+  --brand-from: #a5b4fc;
+  --brand-to: #c4b5fd;
+
+  --success: #6ee7b7;
+  --success-soft: #0f2a22;
+  --warning: #fcd34d;
+  --warning-soft: #2e2410;
+  --danger: #fda4af;
+  --danger-soft: #331520;
+
+  --chart-1: #818cf8;
+  --chart-2: #22d3ee;
+  --chart-3: #34d399;
+  --chart-4: #fbbf24;
+  --chart-5: #f472b6;
+
+  --viz-free: #047857;
+  --viz-partial: #d97706;
+  --viz-busy: #e11d48;
+  --viz-before: #6366f1;
+  --viz-after: #a5b4fc;
+  --viz-track: #2a3043;
+  --viz-sig-1: #6366f1;
+  --viz-sig-2: #0891b2;
+  --viz-sig-3: #db2777;
+
+  --grid-line: rgb(165 180 252 / 0.06);
+  --glow-1: rgb(79 70 229 / 0.3);
+  --glow-2: rgb(147 51 234 / 0.18);
+
+  --app-shadow-soft: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 28px -10px rgb(0 0 0 / 0.7);
+  --app-shadow-lift: 0 2px 6px rgb(0 0 0 / 0.5), 0 24px 56px -18px rgb(79 70 229 / 0.45);
+}
+
+/* сетка на фоне hero */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* градиентный текст в акцентной части заголовка */
+@utility text-gradient-brand {
+  background-image: linear-gradient(100deg, var(--brand-from), var(--brand-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

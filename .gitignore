@@ -1,0 +1,31 @@
+# окружение и кеши Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node.js / Next.js (дублирует frontend/.gitignore на случай запуска из корня)
+node_modules/
+.next/
+*.tsbuildinfo
+
+# модель (~531 МБ) и кеш эмбеддингов не храним в git: run.bat / src.download_model скачивают их
+models/*
+!models/README.md
+*.part
+
+# пользовательские данные, артефакты проверок и локальные настройки
+results/feedback.csv
+# скриншоты проверок пересоздаёт tests/screenshots_web.py; отобранные для README лежат в docs/screenshots/
+results/screenshots/
+.playwright-mcp/
+legacy/.streamlit/secrets.toml
+.claude/settings.local.json
+
+# материалы организаторов хакатона (слайды кейса) — не часть кода проекта
+AIID_slides.pdf
+
+# секреты (ANTHROPIC_API_KEY и др.) — только в .env; в репозиторий — .env.example
+.env
+.env.*
+!.env.example

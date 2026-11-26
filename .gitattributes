@@ -1,0 +1,9 @@
+# текстовые файлы — LF в репозитории; run.bat — всегда CRLF (cmd с LF-концами строк ломает goto и метки)
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.webp binary
+*.png binary
+*.pdf binary
+# данные — побайтно как есть (CRLF): их sha256 записаны в results/metrics*.json, пересчёт концов строк сломал бы сверку
+data/*.csv -text

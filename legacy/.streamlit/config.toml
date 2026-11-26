@@ -1,0 +1,23 @@
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#F7F8FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#111827"
+font = "sans serif"
+
+[client]
+# без меню Deploy и инструментов разработчика
+toolbarMode = "minimal"
+# при сбое показывать только тип ошибки, без трассировки
+showErrorDetails = "type"
+
+[browser]
+# работаем офлайн: никакой телеметрии наружу
+gatherUsageStats = false
+# без этого Streamlit в режиме headless при старте ходит в интернет узнать внешний IP («External URL»).
+# Сервер по-прежнему слушает все интерфейсы: с телефона в той же сети — http://<IP компьютера>:8501
+serverAddress = "localhost"
+
+[server]
+maxUploadSize = 20

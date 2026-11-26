@@ -1,0 +1,22 @@
+# контекст сборки API и legacy-образа — корень проекта; веб-приложение собирается из frontend/ отдельно
+.venv/
+**/__pycache__/
+*.pyc
+.git/
+.claude/
+.pytest_cache/
+.playwright-mcp/
+frontend/
+docs/
+tests/
+results/screenshots/
+results/feedback.csv
+*.pdf
+# секреты — только через env_file в docker-compose.yml, в образ не попадают
+.env
+.env.*
+!.env.example
+# кеш эмбеддингов пересчитается внутри контейнера; недокачанные файлы модели не нужны
+models/expert_emb.npy
+models/expert_emb.json
+models/**/*.part

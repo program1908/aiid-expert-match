@@ -1,0 +1,568 @@
+{
+  "meta": {
+    "title": "AIID Expert Match — find the right expert",
+    "description": "Describe the task in plain words — get matching experts and a clear reason for each pick."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "homeSuffix": "— home"
+  },
+  "nav": {
+    "search": "Search",
+    "experts": "Experts",
+    "shortlist": "Shortlist",
+    "dashboard": "Dashboard",
+    "metrics": "Metrics",
+    "about": "About",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "close": "Close",
+    "main": "Main navigation",
+    "shortlistCount": "Shortlist, experts: {n}"
+  },
+  "badges": {
+    "offline": "Offline search",
+    "offlineHint": "Search runs locally: no internet, no paid APIs",
+    "synthetic": "Synthetic data",
+    "syntheticHint": "Names, companies, projects and contacts are fictional",
+    "region": "About the data and mode"
+  },
+  "theme": {
+    "label": "Color theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "locale": {
+    "label": "Interface language"
+  },
+  "home": {
+    "eyebrow": "Expert matching you can explain",
+    "titleStart": "Describe the task —",
+    "titleAccent": "we'll find the expert",
+    "subtitle": "Write it the way you'd tell a colleague. The search understands synonyms, typos, Kazakh and English — and explains why each expert fits.",
+    "queryLabel": "Describe the task or the expert you need",
+    "placeholder": "For example: we need a bank cybersecurity expert, ideally with SIEM rollout experience",
+    "submit": "Search",
+    "shortcut": "Enter to search · Shift + Enter for a new line",
+    "examplesLabel": "Try an example",
+    "examples": {
+      "siem": "SIEM at a bank",
+      "couriers": "Couriers & routes",
+      "defects": "Defects on the line",
+      "kazakh": "Қазақша",
+      "english": "English",
+      "typos": "With typos"
+    },
+    "filters": {
+      "industry": "Industry",
+      "allIndustries": "All industries",
+      "availability": "Consider availability",
+      "availabilityHint": "Available experts rank higher: partially busy ×0.93, busy ×0.85",
+      "count": "Show",
+      "countOption": "Top {n}"
+    },
+    "baseInfo": "{experts} experts across {industries} industries",
+    "apiOffline": "Search server is unreachable — start the backend: uvicorn backend.main:app",
+    "featuresTitle": "What the search can do",
+    "features": {
+      "languages": {
+        "title": "Understands people",
+        "text": "Synonyms, typos and plain language — in Russian, Kazakh and English."
+      },
+      "reasons": {
+        "title": "Explains every pick",
+        "text": "Each expert comes with reasons drawn from profile facts: skills, projects, industry."
+      },
+      "availability": {
+        "title": "Respects availability",
+        "text": "Available experts rank higher; busy ones show when they'll be free."
+      },
+      "offline": {
+        "title": "Works offline",
+        "text": "Local model2vec embeddings: no paid APIs, no data leaves the machine."
+      }
+    }
+  },
+  "results": {
+    "title": "Matching experts",
+    "loading": "Searching for experts…",
+    "announce": "Experts found: {n}",
+    "understood": "How we read your request",
+    "industryTag": "industry",
+    "notInBase": "not in any profile",
+    "typos": "Fixed typos",
+    "unknown": "Not found in profiles",
+    "more": "and {n} more",
+    "elapsed": "Found in {ms} ms",
+    "shown": "Showing {shown} of {total}",
+    "queryLang": "Request language: {lang}",
+    "langs": {
+      "ru": "Russian",
+      "kz": "Kazakh",
+      "en": "English"
+    },
+    "match": "match",
+    "matchLabel": "Match with your request: {final}%",
+    "matchLabelAdjusted": "Final match {final}%: match with your request {raw}%, workload factor ×{factor}",
+    "adjusted": "adjusted for workload",
+    "adjustedHint": "Match with your request: {raw}%. Adjusted for workload, the ranking multiplies it by {factor}: final {final}%.",
+    "why": "Why this expert fits",
+    "years": {
+      "one": "{n} year of experience",
+      "few": "{n} years of experience",
+      "many": "{n} years of experience",
+      "other": "{n} years of experience"
+    },
+    "availability": {
+      "free": "Available",
+      "partial": "Partly busy",
+      "busy": "Busy"
+    },
+    "until": "free from {date}",
+    "skillsLabel": "Expert's skills",
+    "via": {
+      "literal": "exact match",
+      "synonym": "synonym",
+      "related": "related skill",
+      "context": "from context"
+    },
+    "viaHint": "Matched “{query}” from your request: {via}",
+    "details": "Details",
+    "shortlistAdd": "Add to shortlist",
+    "shortlistRemove": "In shortlist",
+    "shortlistRemoveHint": "Remove from shortlist",
+    "fits": "A good fit?",
+    "up": "Good fit",
+    "upDone": "Marked as a good fit",
+    "down": "Not a fit — hide",
+    "hidden": "{name} is hidden until you reload the page — showing the next expert.",
+    "hiddenCount": "Hidden until page reload: {n}",
+    "restore": "Show hidden",
+    "restored": "Hidden experts are back in the results.",
+    "thanks": "Thanks, your feedback is saved.",
+    "feedbackFailed": "Feedback not saved: the search server is unavailable.",
+    "weakTitle": "No strong matches",
+    "weakText": "These are the closest experts by meaning. Add detail to the request or clear the industry filter.",
+    "emptyTitle": "No one found",
+    "emptyIndustry": "No matching experts in “{industry}”.",
+    "emptyHidden": "All matching experts are hidden with “Not a fit”.",
+    "emptyText": "Try describing the task in other words.",
+    "noWordsTitle": "Nothing to search for",
+    "noWordsText": "The request has no words to search by. Describe the task or the skills you need — for example, “bank cybersecurity expert”.",
+    "allIndustries": "Search all industries",
+    "offlineTitle": "Search server is unavailable",
+    "offlineText": "Start the backend and search again:",
+    "errorTitle": "Search failed",
+    "retry": "Try again"
+  },
+  "expert": {
+    "loading": "Loading the profile…",
+    "back": "Back to search results",
+    "backCatalog": "All experts",
+    "openPage": "Open the expert's page",
+    "rating": "Rating {rating} out of 5",
+    "languages": "Languages",
+    "whyTitle": "Why this expert fits your request",
+    "whyQuery": "Request: “{query}”",
+    "missing": "Not found in the profile: {items}",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "noYear": "year not given",
+    "contact": "Contact",
+    "email": "Email",
+    "telegram": "Telegram",
+    "phone": "Phone",
+    "copy": "Copy contacts",
+    "copied": "Contacts copied",
+    "copyFailed": "Couldn't copy — select the contacts manually",
+    "fictional": "Contacts are fictional — demo data",
+    "fictionalHint": "@example.com addresses, +7 700 000 … numbers and @demo_… handles don't belong to real people.",
+    "noContacts": "No contacts in the database",
+    "similar": "Similar experts",
+    "similarity": "Profile similarity {p}%",
+    "shared": "Shared skills: {skills}",
+    "notFoundTitle": "Expert not found",
+    "notFoundText": "There is no profile {id} in the database — the link may be out of date.",
+    "toCatalog": "Open the expert catalog"
+  },
+  "catalog": {
+    "title": "Experts",
+    "subtitle": "Experts in the database: {experts}, industries: {industries}. Search by name, title, skill or city.",
+    "searchLabel": "Search the catalog",
+    "searchPlaceholder": "Name, title, skill or city",
+    "industry": "Industry",
+    "allIndustries": "All industries",
+    "availability": "Availability",
+    "allAvailability": "Any availability",
+    "sort": "Sort",
+    "sorts": {
+      "id": "Database order",
+      "name": "By name",
+      "experience": "By experience",
+      "rating": "By rating"
+    },
+    "reset": "Clear filters",
+    "shownRange": "{from}–{to} of {total}",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}",
+    "pagination": "Catalog pages",
+    "emptyTitle": "No one found",
+    "emptyText": "Try another word or clear the filters.",
+    "moreSkills": "{n} more"
+  },
+  "shortlist": {
+    "title": "Shortlist",
+    "count": "Experts in the list: {n}",
+    "basis": "Match recalculated for your last search: “{query}”",
+    "noBasis": "The match appears after a search: find experts on the home page.",
+    "compareHint": "Tick 2–3 experts to compare them side by side.",
+    "compareLimit": "You can compare up to three experts.",
+    "select": "Compare: {name}",
+    "remove": "Remove from shortlist: {name}",
+    "copyForClient": "Copy for the client",
+    "copied": "Text for the client copied",
+    "copyFailed": "Couldn't copy — try again",
+    "downloadCsv": "Download CSV",
+    "downloaded": "{file} downloaded",
+    "clear": "Clear the list",
+    "cleared": "The list is cleared.",
+    "undo": "Undo",
+    "emptyTitle": "The shortlist is empty",
+    "emptyText": "Add experts with “Add to shortlist” in the search results or on an expert's profile.",
+    "toSearch": "Go to search",
+    "toCatalog": "Open the catalog",
+    "compareTitle": "Comparison",
+    "rows": {
+      "match": "Match with the last request",
+      "industry": "Industry",
+      "experience": "Experience",
+      "availability": "Availability",
+      "skills": "Skills",
+      "city": "City",
+      "rating": "Rating",
+      "languages": "Languages"
+    },
+    "removeFromCompare": "Remove from comparison: {name}",
+    "best": "best value",
+    "detailsError": "Couldn't load the profiles — comparison and export are unavailable.",
+    "missing": "Expert {id} is no longer in the database",
+    "export": {
+      "heading": "Expert shortlist — AIID Expert Match, {date}",
+      "query": "Request: “{query}”",
+      "match": "Match: {p}%",
+      "matchFor": "Match: {p}% (request “{query}”)",
+      "why": "Why this expert fits:",
+      "contacts": "Contacts:",
+      "fictional": "Data and contacts are synthetic — demo."
+    }
+  },
+  "assistant": {
+    "open": "AI assistant",
+    "title": "AI assistant",
+    "subtitle": "Finds experts in the database and explains the choice",
+    "modeClaude": "Claude",
+    "modeOffline": "Offline mode",
+    "modeClaudeHint": "Claude ({model}) answers and names only experts found by the database search. The API key stays on the server.",
+    "modeOfflineHint": "A rule-based assistant: it asks for the industry and urgency, then searches the database. Works without an API key and turns on by itself if Claude is unavailable.",
+    "modeChecking": "Checking the mode…",
+    "placeholder": "Describe the task or ask a question…",
+    "send": "Send",
+    "typing": "The assistant is typing…",
+    "empty": "Describe the task in your own words — the assistant will ask for details and suggest experts from the database.",
+    "suggestions": {
+      "siem": "We need a SIEM expert for a bank",
+      "couriers": "Who can sort out courier routes?",
+      "formulate": "Help me formulate the task",
+      "kazakh": "Мұнай кен орнын игеру бойынша сарапшы керек"
+    },
+    "notice": {
+      "api_error": "Claude didn't answer (API error) — offline mode replied.",
+      "timeout": "Claude ran out of time — offline mode replied.",
+      "refusal": "Claude declined this request — offline mode replied.",
+      "empty": "Claude returned an empty answer — offline mode replied.",
+      "unverified": "The answer names an expert who wasn't in the search results — check the profile."
+    },
+    "error": "The assistant server is unavailable. Check that the backend is running and try again.",
+    "retry": "Try again",
+    "clear": "Start over",
+    "details": "Details",
+    "you": "You",
+    "bot": "Assistant",
+    "synthetic": "Data and contacts are synthetic"
+  },
+  "base": {
+    "region": "Selected base",
+    "custom": "Your base:",
+    "experts": {
+      "one": "{n} expert",
+      "few": "{n} experts",
+      "many": "{n} experts",
+      "other": "{n} experts"
+    },
+    "file": "file {name}",
+    "hint": "Search, catalog, profiles, shortlist, dashboard and the assistant all use the uploaded CSV.",
+    "back": "Back to demo",
+    "lost": "The uploaded base “{name}” is gone: the server restarted, and uploaded bases live only in its memory. Showing the demo base.",
+    "uploadAgain": "Upload again",
+    "dismiss": "Hide message"
+  },
+  "dashboard": {
+    "subtitle": "What the base is made of: industries, skills and who is free right now.",
+    "source": {
+      "demo": "Demo base",
+      "demoText": "{n} synthetic experts from data/experts.csv.",
+      "custom": "Your base: {file}",
+      "customUnnamed": "Your base",
+      "customText": "Experts: {n}. The base lives in server memory until the server restarts.",
+      "upload": "Upload your CSV",
+      "uploadAnother": "Upload another CSV",
+      "uploading": "Uploading…",
+      "backToDemo": "Back to the demo base",
+      "rules": "UTF-8 or cp1251, up to 20 MB, columns as in data/SCHEMA.md. A CSV exported from the shortlist works too. You can drop the file here.",
+      "dropHere": "Drop the file to upload it",
+      "loaded": "Experts uploaded: {n}",
+      "tooFew": "The file has {n} experts; the case requires at least 100. Statistics are computed, but the sample is small.",
+      "errorType": "Choose a .csv file.",
+      "errorSize": "The file is larger than 20 MB; the server won't accept it.",
+      "errorRead": "The file couldn't be read. Check the columns against data/SCHEMA.md.",
+      "errorOffline": "The server didn't respond. Start the backend and try again.",
+      "serverSays": "Server response: {detail}"
+    },
+    "tiles": {
+      "experts": "Experts",
+      "expertsNote": "Cities: {cities}. Average experience {years} years",
+      "industries": "Industries",
+      "industriesNote": "Largest: {name}",
+      "skills": "Distinct skills",
+      "skillsNote": "Most common: {skill}",
+      "availability": "Availability",
+      "freeNow": "free right now"
+    },
+    "availability": {
+      "free": "Free",
+      "partial": "Partly busy",
+      "busy": "Busy",
+      "aria": "Availability: free {free}, partly busy {partial}, busy {busy}"
+    },
+    "skills": {
+      "title": "Top 5 skills",
+      "subtitle": "How many experts list the skill in their profile.",
+      "base": "Whole base",
+      "industry": "In industry",
+      "industryLabel": "Industry",
+      "value": "{n} of {total}",
+      "empty": "No skills are listed in this industry's profiles."
+    },
+    "byIndustry": {
+      "title": "Availability by industry",
+      "subtitle": "How many experts each industry has and who among them is free. Hover a row, or Tab to the chart and move with ↑ ↓, to see exact numbers.",
+      "chartLabel": "Experts by industry: free, partly busy, busy",
+      "showTable": "Show as a table",
+      "industry": "Industry",
+      "total": "Total",
+      "table": "Availability by industry, table"
+    },
+    "errorTitle": "Couldn't load the statistics",
+    "offlineText": "The server didn't respond. Start the backend and retry.",
+    "retry": "Retry"
+  },
+  "metrics": {
+    "subtitle": "How accurately search finds the right experts. Matching experts for every query were labelled in advance; the numbers come from saved evaluate.py reports.",
+    "sets": {
+      "reference": "Reference",
+      "referenceHint": "{n} queries in the spirit of the case",
+      "dev": "Dev",
+      "devHint": "{n} everyday paraphrases used to tune the weights",
+      "control": "Control",
+      "controlHint": "{n} other paraphrases, for measurement only"
+    },
+    "m": {
+      "passed": "Passed",
+      "p3": "P@3",
+      "r5": "R@5",
+      "mrr": "MRR",
+      "ndcg5": "nDCG@5",
+      "ms": "ms"
+    },
+    "glossary": {
+      "title": "What the metrics mean",
+      "passed": "Passed (Hit@3): at least one matching expert is in the top 3. This is the case's rule.",
+      "p3": "P@3: the share of the top 3 that matches.",
+      "r5": "R@5: the share of all matching experts that search lifted into the top 5.",
+      "mrr": "MRR: how high the first match is: 1 is first place, 0.5 second, 0.33 third.",
+      "ndcg5": "nDCG@5: ordering quality in the top 5; the higher the matches, the better."
+    },
+    "beforeAfter": {
+      "title": "Before → after",
+      "subtitle": "“Before” is plain word-level TF-IDF search, “after” is the hybrid that runs in the product. Current report.",
+      "before": "Before: word TF-IDF",
+      "after": "After: hybrid",
+      "of": "{n} of {total}",
+      "row": "{metric}: before {before}, after {after}"
+    },
+    "history": {
+      "title": "Version history",
+      "subtitle": "The hybrid in three saved reports, from the first hackathon version to today. Old numbers were never recomputed.",
+      "before": "First version",
+      "beforeText": "Hackathon, before fixes",
+      "v1": "Final weights",
+      "v1Text": "Before fix B3",
+      "current": "Now",
+      "currentText": "Fix B3: Kazakh and English queries without character n-grams",
+      "weights": "Weights BM25 / n-grams / embeddings",
+      "controlAt": "Control",
+      "refDevAt": "Reference and dev",
+      "metric": "Metric",
+      "up": "{d} higher than the previous version",
+      "down": "{d} lower than the previous version",
+      "same": "same as the previous version",
+      "table": "Metrics by version, table"
+    },
+    "variants": {
+      "title": "Search variants",
+      "subtitle": "Where the result comes from: each part of search alone, and the hybrid without it. All variants run on the same queries, current report.",
+      "setLabel": "Query set",
+      "variant": "Variant",
+      "ci": "MRR and 95% interval",
+      "ciHint": "Bootstrap interval: the fewer the queries, the wider it is.",
+      "ms": "ms per query",
+      "inProduct": "in product",
+      "baseline": "“before”",
+      "names": {
+        "tfidf": "Word TF-IDF",
+        "bm25": "BM25",
+        "embeddings": "Embeddings only",
+        "hybrid_no_synonyms": "Hybrid without the synonym dictionary",
+        "hybrid_no_model": "Hybrid without the model",
+        "hybrid": "Hybrid with the dictionary",
+        "hybrid_no_availability": "Hybrid ignoring availability"
+      }
+    },
+    "honest": {
+      "title": "The honest part",
+      "control": "Control: first measured on 20.11, re-run once on 25.11 after fix B3, with no tuning. Parameters were tuned on reference and dev only.",
+      "controlV1": "In the “Final weights” version, control was measured on 20.11 before two final-check fixes (stemmer, industry kept out of embeddings), while reference and dev in that report were recomputed after them. The 25.11 re-run reflects all three fixes.",
+      "change": "Control re-run: up: {up}; down: {down}.",
+      "none": "none",
+      "goal": "The goal of 15 out of 20 on control is not reached: {passed} of {total} now.",
+      "goalReached": "The goal of 15 out of 20 on control is reached: {passed} of {total}.",
+      "noise": "There are only 7 reference queries: one query is 14 pp of Hit@3, and the intervals are wide. That is why control is the main estimate.",
+      "synthetic": "The data is synthetic: quality has to be measured again on AIID's real base."
+    },
+    "errorTitle": "Couldn't load the metrics",
+    "offlineText": "The server didn't respond. Start the backend and retry.",
+    "retry": "Retry",
+    "demoOnly": "Every number here is computed on the demo base, which the reference queries were labelled for. An uploaded CSV doesn't affect them."
+  },
+  "about": {
+    "lead": "AIID Expert Match finds experts from a task description in Russian, Kazakh or English and backs every recommendation with facts from the profile. It was built at the AI in Engineering 2026 hackathon (METU, Almaty) for the AIID case and grown into a portfolio version.",
+    "pipeline": {
+      "title": "How search works",
+      "subtitle": "Four steps from query text to a card with reasons, shown on a real query.",
+      "example": "Query",
+      "context": "context",
+      "s1": {
+        "title": "Query parsing",
+        "text": "Normalization, rough RU/KZ/EN stemming, typo correction and a synonym dictionary of 155 concepts. An industry in the query is the client's context, not the main requirement."
+      },
+      "s2": {
+        "title": "Three signals",
+        "text": "BM25 covers the requirements, character n-grams forgive typos, model2vec embeddings catch the meaning. Each signal scores from 0 to 1.",
+        "weightsRu": "Russian query",
+        "weightsOther": "Kazakh and English",
+        "weightsNote": "Profiles are in Russian, so n-grams are off for Kazakh and English queries (fix B3).",
+        "bm25": "BM25",
+        "char": "n-grams",
+        "semantic": "embeddings"
+      },
+      "s3": {
+        "title": "Availability and filters",
+        "text": "The match is multiplied by an availability factor: free ×1, partly busy ×0.93, busy ×0.85. The industry filter and 👎 remove the rest.",
+        "exampleLabel": "A partly busy expert",
+        "exampleText": "match {match} × {factor} = final {final}"
+      },
+      "s4": {
+        "title": "Reasons",
+        "text": "2–3 points in the query's language: matched skills, the closest project, experience and availability. Only quotes from the profile, nothing invented.",
+        "exampleLabel": "First reason for the top expert"
+      }
+    },
+    "parts": {
+      "title": "What's inside",
+      "ui": {
+        "title": "Interface",
+        "text": "Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui, framer-motion, recharts. RU / KZ / EN, light and dark themes."
+      },
+      "api": {
+        "title": "API",
+        "text": "FastAPI on top of the engine: search, catalog, profiles, statistics, metrics, feedback, your own CSV upload. The model loads once at startup."
+      },
+      "engine": {
+        "title": "Search",
+        "text": "Python: pandas, scikit-learn, rank-bm25 and model2vec (minishlab/potion-multilingual-128M). Runs offline, with no paid APIs and no GPU."
+      },
+      "ai": {
+        "title": "AI assistant",
+        "text": "Claude via the official anthropic SDK, only when the server has a key. Without a key it runs a rule-based offline mode."
+      },
+      "legacy": {
+        "title": "Hackathon version",
+        "text": "The original Streamlit app lives in legacy/ and works as before."
+      }
+    },
+    "licenses": {
+      "title": "Licenses",
+      "code": "Project code",
+      "model": "potion-multilingual-128M model",
+      "fonts": "Manrope and Inter fonts",
+      "libs": "Libraries",
+      "checked": "Library licenses were checked against the installed packages' metadata."
+    },
+    "synthetic": {
+      "title": "The data is synthetic",
+      "text": "The demo base's experts, their names, companies and projects are generated (src/generate.py, seed 2026). Any resemblance to real people is coincidental.",
+      "contacts": "Contacts are deliberately fake: email @example.com, phones +7 700 000 xx xx, Telegram @demo_…"
+    },
+    "limits": {
+      "title": "Limitations",
+      "data": "Few reference queries and synthetic data: quality on a real base has to be measured in a pilot.",
+      "misses": "Misses happen when a query has no words from the profiles or the dictionary (“bonus card” → loyalty).",
+      "model": "Without the embedding model quality drops noticeably, so it is downloaded once during setup.",
+      "kz": "The Kazakh interface texts were written without a native speaker."
+    },
+    "toSearch": "Try the search",
+    "toMetrics": "Detailed metrics"
+  },
+  "industries": {
+    "Финансы и банки": "Banking & Finance",
+    "Нефть и газ": "Oil & Gas",
+    "Энергетика": "Energy",
+    "Горнодобыча и металлургия": "Mining & Metals",
+    "Промышленность и производство": "Manufacturing",
+    "Телеком и ИТ": "Telecom & IT",
+    "Госсектор": "Public Sector",
+    "Здравоохранение": "Healthcare",
+    "Образование": "Education",
+    "Ритейл и e-commerce": "Retail & E-commerce",
+    "Логистика и транспорт": "Logistics & Transport",
+    "Агросектор": "Agriculture",
+    "Строительство и девелопмент": "Construction & Real Estate"
+  },
+  "languageNames": {
+    "русский": "Russian",
+    "казахский": "Kazakh",
+    "английский": "English"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist — the link may be outdated.",
+    "back": "Go home"
+  },
+  "footer": {
+    "note": "Synthetic data: names, companies, projects and contacts are fictional.",
+    "made": "AIID Expert Match · open source · works offline"
+  }
+}
