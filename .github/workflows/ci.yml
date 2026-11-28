@@ -1,0 +1,42 @@
+# Проверки на каждый push и pull request: тесты API, сверка цифр README/PITCH, lint, типы и сборка веб-приложения.
+# Модель эмбеддингов (~531 МБ) в CI не скачивается: API работает в режиме без модели (AIID_NO_MODEL=1),
+# тест эталонов сверяется с вариантом «гибрид без модели» из results/metrics.json. Реальный Claude API не вызывается.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt pytest httpx
+      - name: pytest (API без модели)
+        run: python -m pytest
+        env:
+          AIID_NO_MODEL: "1"
+      - name: Цифры README и PITCH совпадают с results/metrics.json
+        run: python tests/check_numbers.py
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build

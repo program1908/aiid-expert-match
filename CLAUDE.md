@@ -35,7 +35,9 @@ data/           experts.csv, reference_queries.csv, SCHEMA.md (схема кол
 models/         локальная модель и кеш эмбеддингов (не в git)
 results/        metrics*.json, stress_test.md; feedback.csv и screenshots/ — не в git
 tests/          test_api.py, test_assistant.py, test_lang.py (pytest); stress_test.py, check_numbers.py,
-                screenshots.py (legacy), screenshots_web.py (фронтенд → results/screenshots/v2/) — скрипты
+                screenshots.py (legacy), screenshots_web.py (фронтенд → results/screenshots/v2/), e2e_web.py — скрипты
+.github/        workflows/ci.yml — CI: pytest без модели, check_numbers, lint, typecheck, build
+DEMO_SCRIPT.md  сценарий видео-демо на 2 минуты
 docs/           screenshots/ — отобранные сжатые снимки для README (WebP), legacy/ — для PITCH.md
 run.bat, docker-compose.yml (+ backend/Dockerfile, frontend/Dockerfile) — запуск одной командой
 evaluate.py     метрики «до/после» на эталонных запросах
@@ -218,6 +220,22 @@ docs/process/   PROMPTS.md — план хакатона (ШАГ 1–7), PROMPTS
   через `readme_for_streamlit` (без картинок, галереи и mermaid). check_numbers: 0 расхождений.
 - Git: .gitignore — ещё node_modules/, .next/, results/screenshots/, .playwright-mcp/, AIID_slides.pdf (материалы
   организаторов). Первый коммит — локально; push и репозиторий на GitHub — только вместе с пользователем.
+
+## Финальная проверка портфолио (ПОРТФОЛИО ШАГ 9)
+- Прогон с нуля — на чистом клоне репозитория (модель подключается ссылкой: в git её нет): pytest 70 passed;
+  `evaluate.py --sets reference,dev --out <вне results>` — 139 значений совпали с metrics.json (control не пересчитывался);
+  `npm ci` + lint + typecheck + build — без ошибок.
+- `npm run typecheck` = `next typegen && tsc --noEmit`: на чистом клоне `tsc` без typegen не знает `LayoutProps`.
+- tests/e2e_web.py — сквозной сценарий пользователя (поиск с Enter → «Подробнее»/Esc → профиль → шорт-лист из профиля
+  и выдачи → сравнение → CSV → ассистент → «Подробнее» из чата → дашборд), `--width`, `--theme`; 12/12 на 1440/768/390.
+  Next 16 (cacheComponents) держит прошлые страницы в DOM скрытыми (React Activity) — в тестах `main h1:visible`,
+  а не `main h1`. На телефоне ссылки шапки — в мобильном меню.
+- CI без модели (AIID_NO_MODEL=1): тест эталонов сверяет число попаданий с вариантом из metrics.json для режима
+  (с моделью — hybrid 7/7, без — hybrid_no_model 6/7). Локально без модели: 69 passed, 1 skipped.
+- Превью ссылки: `app/[lang]/opengraph-image.jpg` и `twitter-image.jpg` (1200×630, кадр выдачи) + `.alt.txt`;
+  абсолютный адрес даёт metadataBase. README: анимация docs/screenshots/demo.webp (6 кадров, ≈ 250 КБ), English summary.
+- Git: user.email только для этого репозитория — noreply GitHub (решение пользователя); первый коммит переподписан
+  (`--amend --reset-author`, туда же вошли docs/process/ и раздел «Как делался проект»). Push — только вместе с пользователем.
 
 ## Поиск (src/search.py, ШАГ 2)
 - Сигналы, все в 0..1 и абсолютные: `bm25` — idf-взвешенное покрытие требований запроса

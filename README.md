@@ -7,18 +7,25 @@
 и отрасль. Проект сделан на AI in Engineering Hackathon 2026 (METU, Алматы) по кейсу AIID «Интеллектуальный подбор
 экспертов» и доведён до портфолио-версии: FastAPI поверх того же движка поиска и веб-приложение на Next.js.
 
-![Выдача по запросу про SIEM: проценты совпадения и обоснования](docs/screenshots/01-search-light.webp)
+> **In English.** AIID Expert Match finds experts from a plain-language task description in Russian, Kazakh or English
+> and backs every match with quotes from the expert's profile. Search is a hybrid of BM25, character n-grams and local
+> model2vec embeddings — it runs fully offline, with no paid APIs. The web app (Next.js 16, React 19, TypeScript,
+> Tailwind) covers search, profiles, a shortlist with side-by-side comparison, an optional Claude-powered assistant
+> with a rule-based offline fallback, a dashboard and honest before/after metrics. The data is synthetic.
+> Start on Windows with `run.bat`, or anywhere with `docker compose up --build`.
+
+![Сценарий: запрос → выдача → профиль → сравнение → ассистент → дашборд](docs/screenshots/demo.webp)
 
 | | |
 |---|---|
-| ![Казахский запрос: требования разобраны, обоснования на казахском](docs/screenshots/02-kazakh-query-dark.webp) | ![Профиль эксперта: почему подходит под запрос, контакты, похожие](docs/screenshots/03-profile-light.webp) |
-| Казахский запрос, тёмная тема | Профиль: почему подходит под запрос |
-| ![Шорт-лист и сравнение трёх экспертов](docs/screenshots/04-shortlist-compare-dark.webp) | ![AI-ассистент в офлайн-режиме: уточнил отрасль и срочность, показал экспертов](docs/screenshots/05-assistant-light.webp) |
-| Шорт-лист и сравнение | AI-ассистент (офлайн-режим) |
-| ![Метрики: до → после по трём наборам запросов](docs/screenshots/06-metrics-dark.webp) | ![Дашборд: плитки, топ-5 компетенций, занятость по отраслям](docs/screenshots/07-dashboard-light.webp) |
-| Метрики «до → после» | Дашборд базы |
-
-<img src="docs/screenshots/08-mobile-dark.webp" alt="Казахский запрос на телефоне, тёмная тема" width="260">
+| ![Выдача по запросу про SIEM: проценты совпадения и обоснования](docs/screenshots/01-search-light.webp) | ![Казахский запрос: требования разобраны, обоснования на казахском](docs/screenshots/02-kazakh-query-dark.webp) |
+| Выдача: процент и обоснование | Казахский запрос, тёмная тема |
+| ![Профиль эксперта: почему подходит под запрос, контакты, похожие](docs/screenshots/03-profile-light.webp) | ![Шорт-лист и сравнение трёх экспертов](docs/screenshots/04-shortlist-compare-dark.webp) |
+| Профиль: почему подходит под запрос | Шорт-лист и сравнение |
+| ![AI-ассистент в офлайн-режиме: уточнил отрасль и срочность, показал экспертов](docs/screenshots/05-assistant-light.webp) | ![Метрики: до → после по трём наборам запросов](docs/screenshots/06-metrics-dark.webp) |
+| AI-ассистент (офлайн-режим) | Метрики «до → после» |
+| ![Дашборд: плитки, топ-5 компетенций, занятость по отраслям](docs/screenshots/07-dashboard-light.webp) | <img src="docs/screenshots/08-mobile-dark.webp" alt="Казахский запрос на телефоне, тёмная тема" width="220"> |
+| Дашборд базы | Телефон, тёмная тема |
 
 ## Возможности
 - **Поиск обычным языком** — синонимы, опечатки, бытовые формулировки на RU / KZ / EN; блок «Поняли запрос так».
@@ -89,6 +96,9 @@ flowchart LR
   (производительность / доступность / best practices / SEO).
 - axe-core (WCAG 2.2 AA): 0 нарушений на 10 страницах при ширине 1440, 768 и 390 px в светлой и тёмной теме.
 - Тесты API: `pytest` — 70 тестов, включая ассистента (только моки, реальный Claude API не вызывается) и свою базу.
+- Сквозной сценарий в браузере (`tests/e2e_web.py`): поиск → профиль → шорт-лист и CSV → ассистент → дашборд —
+  12/12 шагов при ширине 1440, 768 и 390 px.
+- CI (GitHub Actions, `.github/workflows/ci.yml`): тесты API без модели, сверка цифр README/PITCH, lint, типы и сборка.
 
 ## Запуск
 - **Windows, одной командой:** `run.bat` — создаёт окружение, ставит пакеты, один раз скачивает модель (~531 МБ),
@@ -107,7 +117,8 @@ flowchart LR
 - **AI-ассистент с Claude (необязательно):** скопируйте `.env.example` в `.env`, впишите `ANTHROPIC_API_KEY` и перезапустите API.
   Ключ читается только на сервере и не попадает ни в браузер, ни в логи. Без ключа работает офлайн-режим.
 - **Проверки:** `python -m pytest` (API), `python evaluate.py` (метрики), `python tests\check_numbers.py` (цифры README/PITCH),
-  `python tests\screenshots_web.py` (скриншоты, перелив, ошибки консоли), `python legacy\check_app.py` (Streamlit-версия).
+  `python tests\e2e_web.py` (сквозной сценарий), `python tests\screenshots_web.py` (скриншоты, перелив, ошибки консоли),
+  `python legacy\check_app.py` (Streamlit-версия).
 
 ## Стек
 - **Веб-приложение:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui, Radix UI, framer-motion, recharts, lucide.
