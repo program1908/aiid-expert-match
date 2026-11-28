@@ -23,11 +23,19 @@ export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }))
 }
 
+/** Адрес сайта для абсолютных ссылок в метаданных. Читается при сборке: страницы статические. */
+function siteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  return "http://localhost:3000"
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n()
   return {
-    // абсолютные адреса для hreflang и og: адрес сайта — NEXT_PUBLIC_SITE_URL (при публикации), локально — :3000
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    // абсолютные адреса для hreflang и превью ссылки (og:image): NEXT_PUBLIC_SITE_URL → основной домен проекта
+    // на Vercel (системная переменная VERCEL_PROJECT_PRODUCTION_URL, без протокола) → локально :3000
+    metadataBase: new URL(siteUrl()),
     title: { default: t("meta.title"), template: "%s · AIID Expert Match" },
     description: t("meta.description"),
     applicationName: "AIID Expert Match",

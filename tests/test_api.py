@@ -342,6 +342,44 @@ def test_upload_csv_small_and_broken(client):
 
 
 # ---------------------------------------------------------------------- CORS
+def test_cors_settings_from_env():
+    """ALLOWED_ORIGINS (хостинг) → прежнее AIID_CORS_ORIGINS → локальный :3000; слеш в конце не мешает."""
+    from backend.main import cors_settings
+
+    assert cors_settings({}) == (["http://localhost:3000", "http://127.0.0.1:3000"], None)
+    origins, regex = cors_settings({"ALLOWED_ORIGINS": " https://aiid.vercel.app/ , http://localhost:3000 ,"})
+    assert origins == ["https://aiid.vercel.app", "http://localhost:3000"] and regex is None
+    assert cors_settings({"AIID_CORS_ORIGINS": "https://old.example.com"})[0] == ["https://old.example.com"]
+    assert cors_settings({"ALLOWED_ORIGINS": "https://a.app", "AIID_CORS_ORIGINS": "https://b.app"})[0] == ["https://a.app"]
+    assert cors_settings({"ALLOWED_ORIGIN_REGEX": r"https://aiid-.*\.vercel\.app"})[1] == r"https://aiid-.*\.vercel\.app"
+
+
+def test_cors_middleware_with_hosting_origins():
+    """Тот же CORSMiddleware, что у приложения, с настройками хостинга: свой сайт и превью — да, чужой — нет."""
+    from fastapi import FastAPI
+    from fastapi.middleware.cors import CORSMiddleware
+    from fastapi.testclient import TestClient
+
+    from backend.main import cors_settings
+
+    origins, regex = cors_settings({"ALLOWED_ORIGINS": "https://aiid-expert-match.vercel.app/",
+                                    "ALLOWED_ORIGIN_REGEX": r"https://aiid-expert-match-[a-z0-9-]+\.vercel\.app"})
+    app = FastAPI()
+    app.add_middleware(CORSMiddleware, allow_origins=origins, allow_origin_regex=regex,
+                       allow_methods=["GET", "POST"], allow_headers=["*"])
+
+    @app.get("/ping")
+    def ping():
+        return {"ok": True}
+
+    c = TestClient(app)
+    for origin, allowed in (("https://aiid-expert-match.vercel.app", True),
+                            ("https://aiid-expert-match-git-main-user.vercel.app", True),
+                            ("https://evil.example.com", False)):
+        got = c.get("/ping", headers={"Origin": origin}).headers.get("access-control-allow-origin")
+        assert (got == origin) is allowed, origin
+
+
 def test_cors(client):
     r = client.options("/api/search", headers={"Origin": "http://localhost:3000",
                                                "Access-Control-Request-Method": "POST"})

@@ -7,7 +7,8 @@
 
 Модель model2vec и индекс демо-базы строятся ОДИН раз при старте (~10 с), дальше поиск — десятки мс.
 Логика поиска, веса и словарь не меняются: API только вызывает ExpertSearch и explain_results.
-Переменные окружения: AIID_NO_MODEL=1 — без эмбеддингов; AIID_CORS_ORIGINS — через запятую;
+Переменные окружения: AIID_NO_MODEL=1 — без эмбеддингов; ALLOWED_ORIGINS (прежнее имя AIID_CORS_ORIGINS) — адреса
+фронтенда через запятую, ALLOWED_ORIGIN_REGEX — шаблон адресов (превью Vercel);
 AIID_FEEDBACK — путь к журналу отзывов (по умолчанию results/feedback.csv).
 AI-ассистент (backend/assistant.py): ANTHROPIC_API_KEY, ANTHROPIC_MODEL (по умолчанию claude-sonnet-5-5),
 ASSISTANT_MAX_TOKENS, ASSISTANT_MAX_TOOL_CALLS (≤ 5), ASSISTANT_TIMEOUT, ASSISTANT_EFFORT — из окружения или .env
@@ -108,10 +109,28 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="AIID Expert Match API", version="2.0.0", lifespan=lifespan,
               description="Гибридный поиск экспертов (BM25 + символьный TF-IDF + model2vec) с обоснованиями. "
                           "Работает офлайн. Данные и контакты синтетические.")
+DEFAULT_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000"
+
+
+def cors_settings(env: dict[str, str] | None = None) -> tuple[list[str], str | None]:
+    """С каких сайтов браузеру можно ходить в API.
+
+    ALLOWED_ORIGINS — адреса через запятую (на хостинге: адрес фронтенда, например https://….vercel.app);
+    AIID_CORS_ORIGINS — прежнее имя той же переменной; без них — локальный фронтенд :3000.
+    ALLOWED_ORIGIN_REGEX — необязательный шаблон, например для превью-адресов Vercel. Слеш в конце адреса отбрасывается:
+    браузер присылает Origin без него.
+    """
+    env = os.environ if env is None else env
+    raw = env.get("ALLOWED_ORIGINS") or env.get("AIID_CORS_ORIGINS") or DEFAULT_ORIGINS
+    origins = [o.strip().rstrip("/") for o in raw.split(",") if o.strip()]
+    return origins, (env.get("ALLOWED_ORIGIN_REGEX") or "").strip() or None
+
+
+_origins, _origin_regex = cors_settings()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o.strip() for o in os.environ.get(
-        "AIID_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",") if o.strip()],
+    allow_origins=_origins,
+    allow_origin_regex=_origin_regex,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )

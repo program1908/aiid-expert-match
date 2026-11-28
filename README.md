@@ -105,6 +105,8 @@ flowchart LR
   собирает веб-приложение, запускает API (:8000) и сайт (:3000), ждёт готовности и открывает браузер.
   `run.bat dev` — сайт в режиме разработки, `run.bat rebuild` — пересобрать после правок, `run.bat legacy` — Streamlit-версия.
   Нужны Python 3.12+ и Node.js 20+. Первый раз нужен интернет, дальше всё офлайн.
+- **В интернете:** API — на Hugging Face Spaces (`deploy/hf-space/`), сайт — на Vercel (Root Directory `frontend`).
+  Пошаговая инструкция с переменными окружения — [docs/DEPLOY.md](docs/DEPLOY.md).
 - **Docker:** `docker compose up --build` → http://localhost:3000 (API — http://localhost:8000/docs).
   Сборка на машине разработки не проверялась — там нет Docker.
 - **Вручную:**
@@ -135,7 +137,8 @@ data/       синтетическая база и наборы запросов
 results/    отчёты evaluate.py (metrics*.json), стресс-тест
 tests/      pytest для API, сверка цифр, скриншоты
 legacy/     Streamlit-приложение хакатона
-docs/       скриншоты для README и PITCH; process/ — пошаговые задачи, по которым делался проект
+docs/       скриншоты для README и PITCH; DEPLOY.md — публикация; process/ — пошаговые задачи, по которым делался проект
+deploy/     hf-space/ — README и Dockerfile для Hugging Face Spaces
 ```
 
 ## Ограничения

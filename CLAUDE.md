@@ -41,6 +41,7 @@ DEMO_SCRIPT.md  сценарий видео-демо на 2 минуты
 docs/           screenshots/ — отобранные сжатые снимки для README (WebP), legacy/ — для PITCH.md
 run.bat, docker-compose.yml (+ backend/Dockerfile, frontend/Dockerfile) — запуск одной командой
 evaluate.py     метрики «до/после» на эталонных запросах
+deploy/         hf-space/ — README.md (метаданные HF) и Dockerfile для Hugging Face Spaces; инструкция — docs/DEPLOY.md
 docs/process/   PROMPTS.md — план хакатона (ШАГ 1–7), PROMPTS2.md — портфолио 2.0 (ШАГ 1–9): задачи для Claude Code
 ```
 
@@ -236,6 +237,21 @@ docs/process/   PROMPTS.md — план хакатона (ШАГ 1–7), PROMPTS
   абсолютный адрес даёт metadataBase. README: анимация docs/screenshots/demo.webp (6 кадров, ≈ 250 КБ), English summary.
 - Git: user.email только для этого репозитория — noreply GitHub (решение пользователя); первый коммит переподписан
   (`--amend --reset-author`, туда же вошли docs/process/ и раздел «Как делался проект»). Push — только вместе с пользователем.
+
+## Публикация (deploy/, docs/DEPLOY.md; после ШАГА 9)
+- Сам проект не деплоится — только готовые файлы и инструкция для пользователя.
+- API → Hugging Face Spaces (Docker): `deploy/hf-space/Dockerfile` при сборке клонирует публичный GitHub-репозиторий
+  (`ADD …/commits/main` сбрасывает кеш слоя клонирования при новом коммите), ставит requirements.txt, скачивает модель,
+  запускает uvicorn на 0.0.0.0:7860 от пользователя UID 1000 (так требуют Spaces; ему нужна запись в models/ и results/).
+  `README.md` Space — метаданные `sdk: docker`, `app_port: 7860`. Docker на машине нет — образ не собирался; запуск
+  «как в Space» (порт 7860, ALLOWED_ORIGINS) проверен локально.
+- CORS: `cors_settings()` в backend/main.py — ALLOWED_ORIGINS → прежнее AIID_CORS_ORIGINS → localhost:3000 и
+  127.0.0.1:3000 по умолчанию; слеш в конце отбрасывается; ALLOWED_ORIGIN_REGEX — для превью-адресов Vercel.
+  Заданный ALLOWED_ORIGINS заменяет localhost (его нужно дописать явно).
+- Сайт → Vercel (Root Directory `frontend`): NEXT_PUBLIC_API_URL — адрес Space; metadataBase: NEXT_PUBLIC_SITE_URL →
+  `https://${VERCEL_PROJECT_PRODUCTION_URL}` → localhost:3000. Сборка в API не ходит: проверено с
+  NEXT_PUBLIC_API_URL=https://aiid-api.invalid при выключенном бэкенде. NEXT_PUBLIC_* встраиваются при сборке —
+  после смены нужен Redeploy.
 
 ## Поиск (src/search.py, ШАГ 2)
 - Сигналы, все в 0..1 и абсолютные: `bm25` — idf-взвешенное покрытие требований запроса

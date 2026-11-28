@@ -11,7 +11,7 @@ services:
       - "8000:8000"
     environment:
       # браузер открывает веб-приложение на :3000 и ходит в API напрямую — этот адрес должен быть разрешён CORS
-      AIID_CORS_ORIGINS: "http://localhost:3000"
+      ALLOWED_ORIGINS: "http://localhost:3000"
     env_file:
       - path: .env
         required: false
